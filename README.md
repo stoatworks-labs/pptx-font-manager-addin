@@ -50,7 +50,7 @@ update. The install page at that address says the same thing.
 
 ## Download
 
-**[v0.2.0](https://github.com/stoatworks-labs/pptx-font-manager-addin/releases/tag/v0.2.0)** — prebuilt for macOS and Windows. Pick your platform:
+**[v0.2.1](https://github.com/stoatworks-labs/pptx-font-manager-addin/releases/tag/v0.2.1)** — prebuilt for macOS and Windows. Pick your platform:
 
 <details>
 <summary><b>macOS</b></summary>
@@ -66,7 +66,7 @@ update. The install page at that address says the same thing.
 
 | Build | Download | Size |
 | --- | --- | --- |
-| .exe installer | [`Font-Manager-for-PowerPoint-Setup.exe`](https://github.com/stoatworks-labs/pptx-font-manager-addin/releases/latest/download/Font-Manager-for-PowerPoint-Setup.exe) | 182 KB |
+| .exe installer | [`Font-Manager-for-PowerPoint-Setup.exe`](https://github.com/stoatworks-labs/pptx-font-manager-addin/releases/latest/download/Font-Manager-for-PowerPoint-Setup.exe) | 202 KB |
 
 </details>
 
