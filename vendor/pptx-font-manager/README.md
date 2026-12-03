@@ -17,9 +17,11 @@ the machine that needs them.
 
 Everything happens in the browser. The deck is never uploaded anywhere.
 
+Use it at [pptx-font-manager.stoatworks-labs.com](https://pptx-font-manager.stoatworks-labs.com). Its [page on Stoatworks Labs](https://stoatworks-labs.com/web-tools/pptx-font-manager/) covers running it on your own server, and the [project page](https://stoatworks-labs.com/software/pptx-font-manager/) has the user guide.
+
 ![The hosted tool with the repo's synthetic test deck loaded: five fonts found and their install state on this machine](docs/screenshots/pptx-font-manager.png)
 
-<sub>The hosted tool with the repo's synthetic test deck (`test/fixtures/synthetic.pptx`) loaded: five fonts found, four installed on the machine that took the picture, one family present but not at the weight the deck asks for, and the bundle ready to build. The deck never left the browser.</sub>
+<sub>The hosted tool with the repo's synthetic test deck (`test/fixtures/synthetic.pptx`) loaded: five fonts found. The four Google Fonts families on its slides and layouts aren't installed on the machine that took the picture, so each is marked missing with a Download button; the fifth, Courier New, appears only in the notes or an unused layout, is installed, and sits behind Show 1 more. The deck never left the browser.</sub>
 
 ---
 
@@ -279,6 +281,14 @@ copy of the deck with them embedded (see [Video and audio](#video-and-audio)),
 which no browser can do either. Anything it saves goes through the platform's
 own Save dialog, so a 2 GB deck lands where you put it rather than in
 Downloads.
+
+While it's open, it also answers the
+[PowerPoint add-in](https://github.com/stoatworks-labs/pptx-font-manager-addin).
+The add-in's pane on a Mac can only see the fonts macOS shipped with, so Aptos
+or anything else you installed reads as missing there. With this app running
+the pane asks it instead and gets the real list. It listens on `127.0.0.1:47538`
+only, answers only the add-in's own page, and tells it which fonts are
+installed — nothing else, and nothing leaves the machine.
 
 ```bash
 npm run desktop:dev      # run it

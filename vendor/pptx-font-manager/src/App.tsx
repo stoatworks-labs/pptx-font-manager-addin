@@ -496,14 +496,31 @@ export default function App() {
 
   return (
     <>
-      <h1>PowerPoint Font Manager</h1>
-      <p className="sub">
-        Find the fonts a deck actually uses, check which are installed here, and{' '}
-        {desktop ? 'install the ones that are missing' : 'build a sidecar bundle for the machine that needs them'}.
-        Then check its video: what will play where, what needs the internet, and the files
-        themselves.
-        {!desktop && ' The file never leaves your browser.'}
-      </p>
+      <header className="sw-bar top">
+        <div className="top-inner">
+          <div className="brand-row">
+            <h1 className="sw-brand">
+              <span className="sw-mark" aria-hidden="true">Aa</span> PowerPoint Font Manager
+            </h1>
+            {/* Hosted build only, as with the footer's About link: the desktop window leaves it out.
+                Opens the shared About dialog — see public/about.js, which delegates this attribute from the document. */}
+            {desktop ? null : (
+              <button type="button" data-stoatworks-about>
+                About
+              </button>
+            )}
+          </div>
+          <p className="sub">
+            Find the fonts a deck actually uses, check which are installed here, and{' '}
+            {desktop ? 'install the ones that are missing' : 'build a sidecar bundle for the machine that needs them'}.
+            Then check its video: what will play where, what needs the internet, and the files
+            themselves.
+            {!desktop && ' The file never leaves your browser.'}
+          </p>
+        </div>
+      </header>
+
+      <main className="page">
 
       <div
         className={`drop${over ? ' over' : ''}`}
@@ -710,7 +727,17 @@ export default function App() {
         {desktop ? 'Desktop · ' : ''}
         Catalogues: {CATALOGUE_COUNT} Google Fonts families ({CATALOGUE_DATE}) + {FONTSOURCE_COUNT}{' '}
         more from Fontsource · {__APP_VERSION__}
+        {/* Hosted build only: in the desktop window a link would just be a way out of the app. */}
+        {desktop ? null : (
+          <>
+            {' · '}
+            <a className="about-link" href="https://stoatworks-labs.com/web-tools/pptx-font-manager/" target="_blank" rel="noopener">
+              About this tool
+            </a>
+          </>
+        )}
       </footer>
+      </main>
     </>
   )
 }
