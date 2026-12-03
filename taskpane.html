@@ -24,10 +24,11 @@
       button:disabled { opacity: .5; cursor: default; }
       .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
       #status { color: var(--muted); min-height: 1.4em; margin: 6px 0; }
-      #error, #winnote { border-radius: 4px; padding: 8px 10px; margin: 8px 0; font-size: 12px; }
+      #error, #winnote, #helpernote { border-radius: 4px; padding: 8px 10px; margin: 8px 0; font-size: 12px; }
       #error { background: #fde7e9; color: #a4262c; border: 1px solid #f3d6d8; }
-      #winnote { background: #fff4ce; color: #6b5900; border: 1px solid #f7e6a1; }
-      @media (prefers-color-scheme: dark) { #error { background: #3b1f22; color: #f1a7ad; border-color:#5a2b30 } #winnote { background:#3a3320; color:#e8cf7a; border-color:#5a4f2a } }
+      #winnote, #helpernote { background: #fff4ce; color: #6b5900; border: 1px solid #f7e6a1; }
+      #helpernote a { color: inherit; }
+      @media (prefers-color-scheme: dark) { #error { background: #3b1f22; color: #f1a7ad; border-color:#5a2b30 } #winnote, #helpernote { background:#3a3320; color:#e8cf7a; border-color:#5a4f2a } }
       #summary { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 8px 0; }
       #summary .stat { white-space: nowrap; }
       #summary .stat b { font-size: 16px; }
@@ -63,6 +64,7 @@
     <div id="status">Waiting for PowerPoint…</div>
     <div id="error" hidden></div>
     <div id="winnote" hidden></div>
+    <div id="helpernote" hidden>On a Mac this pane can only see the fonts that came with macOS, so a font you or Office installed can show as missing here even though PowerPoint is using it. For an exact answer, open the <a href="https://github.com/stoatworks-labs/pptx-font-manager#the-desktop-app" target="_blank" rel="noopener">PowerPoint Font Manager desktop app</a>, leave it running, and scan again.</div>
 
     <div id="results" hidden>
       <div id="summary"></div>

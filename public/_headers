@@ -23,6 +23,13 @@
 #                   for the same reason it is in script-src. intake.stoatworks-labs.com
 #                   is the install page's feedback button.
 #
+#   img-src         http://127.0.0.1:47538 is the PowerPoint Font Manager desktop
+#                   app, which the pane asks what is installed. It is in img-src
+#                   and not connect-src because the answer really is an image:
+#                   WebKit blocks fetch from this https page to http loopback
+#                   but loads a picture, so the reply is a PNG with the JSON in
+#                   its pixels. See vendor/pptx-font-manager/src/platform/helper.ts.
+#
 # Deliberately NOT allowed: Office.js also tries to open an iframe on
 # https://telemetryservice.firstpartyapps.oaspapps.com/ — Microsoft's add-in
 # usage telemetry. frame-src is left to fall back to default-src 'self', so that
@@ -34,7 +41,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; worker-src 'self'; manifest-src 'self'; script-src 'self' https://appsforoffice.microsoft.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://appsforoffice.microsoft.com https://intake.stoatworks-labs.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self' https://*.officeapps.live.com https://*.office.com https://*.office.net https://*.cloud.microsoft https://*.microsoft.com https://*.sharepoint.com https://*.live.com
+  Content-Security-Policy: default-src 'self'; worker-src 'self'; manifest-src 'self'; script-src 'self' https://appsforoffice.microsoft.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http://127.0.0.1:47538; font-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com https://cdn.jsdelivr.net https://appsforoffice.microsoft.com https://intake.stoatworks-labs.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self' https://*.officeapps.live.com https://*.office.com https://*.office.net https://*.cloud.microsoft https://*.microsoft.com https://*.sharepoint.com https://*.live.com
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

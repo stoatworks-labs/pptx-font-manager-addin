@@ -7,6 +7,7 @@
 import { scanPptx } from '@fm/core/scan'
 import type { ScanResult } from '@fm/core/types'
 import { defaultInventory, fontListSnapshottedAtLaunch } from '@fm/platform/fontcheck'
+import { helperInventory } from '@fm/platform/helper'
 import { resolveAll, summarize, type ResolvedFont } from '@fm/lib/resolve'
 
 import { getPresentationBytes } from './office-file'
@@ -72,6 +73,7 @@ async function deliverOne(fetcher: () => Promise<Array<{ filename: string; data:
 
 async function runScan() {
   setError('')
+  let done = ''
   setBusy('Reading the presentation from PowerPoint…')
   $('results').hidden = true
   try {
@@ -82,19 +84,57 @@ async function runScan() {
 
     setBusy('Scanning fonts…')
     scan = scanPptx(bytes)
-    const inventory = defaultInventory() // canvas probing — no permission prompt
+    // The desktop app, when it is running, knows what is really installed.
+    // Without it: canvas probing, which needs no permission and on a Mac sees
+    // only the fonts macOS shipped with — see renderHelperNote.
+    const helper = onMac() ? await helperInventory(scan.fonts.flatMap((f) => [f.name, f.family])) : null
+    const inventory = helper ?? defaultInventory()
     resolved = resolveAll(scan.fonts, inventory)
     const summary = summarize(resolved)
 
     renderSummary($('summary'), summary, scan.ignoredFallbacks.length)
     renderRows($('rows'), resolved, handlers)
-    renderWindowsNote(summary.missing)
+    renderWindowsNote(helper ? 0 : summary.missing)
+    renderHelperNote(!helper && summary.missing > 0)
+    if (helper) done = 'Checked against this computer’s font list, from the Font Manager desktop app.'
     $('results').hidden = false
   } catch (e) {
     setError('Could not scan the presentation: ' + (e as Error).message)
   } finally {
     setBusy(null)
+    $('status').textContent = done
   }
+}
+
+/**
+ * Is desktop PowerPoint for Mac hosting this pane? Its webview is the one with
+ * the blind spot, and the only place the desktop app is asked.
+ *
+ * Deliberately not "any Mac": in PowerPoint on the web the pane is a browser
+ * tab's iframe, and Chromium may put a "connect to devices on your local
+ * network" prompt in front of the user when a public page reaches for
+ * 127.0.0.1. Nor Windows, where the webview sees installed fonts already and
+ * the loopback request has never been tried.
+ */
+function onMac(): boolean {
+  try {
+    return Office.context.platform === Office.PlatformType.Mac
+  } catch {
+    return false
+  }
+}
+
+/**
+ * On a Mac, PowerPoint's task pane is a WKWebView, and a WKWebView resolves
+ * only the fonts macOS itself ships with. Aptos in /Library/Fonts, or anything
+ * the user installed, does not answer the canvas probe and reads as missing —
+ * measured, and not something a page can work around. The desktop app can see
+ * the real list and the pane asks it first (helperInventory); this is what to
+ * say when it was not there to ask.
+ */
+function renderHelperNote(show: boolean) {
+  const box = $('helpernote')
+  box.hidden = !(show && onMac())
 }
 
 /**

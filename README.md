@@ -85,7 +85,9 @@ The Windows builds are unsigned, so SmartScreen warns once.
 
 - **Mac: proven.** On PowerPoint for Mac 16.112, from the hosted build: the pane
   reads the open deck, scans it, reports installed vs missing correctly against
-  a python-pptx test deck, offers Adobe links / substitutes / Google downloads
+  a python-pptx test deck (one that used only fonts macOS ships — see
+  [below](#on-a-mac-the-probe-only-sees-the-fonts-macos-came-with) for what that
+  missed), offers Adobe links / substitutes / Google downloads
   for the right rows, and a download raises the native Save dialog and writes a
   valid TrueType file.
 - **Windows: untested.** The WebView2 path is the one the add-in exists for (a
@@ -106,9 +108,34 @@ font list without a permission prompt. An add-in gets the deck bytes directly
 What it **can't** do, and a browser can't either, is query the OS font list
 directly. Office.js has no installed-font API, and the task pane is a webview
 (WebView2 on Windows, WKWebView on Mac), so the "is it installed here?" check is
-the same **canvas width-probe** the web app uses. It's accurate for *is it
-present*, and it can't install anything: the add-in offers downloads and a
-bundle, never an install.
+the same **canvas width-probe** the web app uses. It can't install anything
+either: the add-in offers downloads and a bundle, never an install.
+
+### On a Mac the probe only sees the fonts macOS came with
+
+PowerPoint for Mac's pane is a WKWebView, and a WKWebView resolves only the
+fonts Apple ships. Measured on macOS 26.4: Arial, Gill Sans and Helvetica Neue
+answer the probe; Aptos and Segoe UI, installed in `/Library/Fonts`, don't. So
+on its own the pane reports every font you or Office installed as **missing**,
+while PowerPoint is using it quite happily. Nothing in the page can get round
+that.
+
+The [PowerPoint Font Manager desktop app](https://github.com/stoatworks-labs/pptx-font-manager#the-desktop-app)
+can, because it reads the real font list. Leave it running and the pane asks it
+instead: the status line says *Checked against this computer's font list*, and
+installed means installed. Without it the pane falls back to the probe and says
+so, in a note under the buttons.
+
+The pane reaches the app at `http://127.0.0.1:47538`, and the answer comes back
+as a picture, for a dull reason: WebKit won't let an https page `fetch` plain
+http, loopback included, but it will load an image. The app only answers this
+add-in's own page. Only desktop PowerPoint for Mac asks; Windows and the web
+never make the request.
+
+One thing the app will still call missing is a font only Office has. PowerPoint
+keeps its cloud fonts (Segoe UI Black, say) in a cache of its own that no other
+program can see, so "missing from this Mac" is true even though the deck looks
+right in PowerPoint here.
 
 ## How the scanner is reused
 
