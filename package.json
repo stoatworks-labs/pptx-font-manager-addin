@@ -24,7 +24,7 @@
     "core:pull": "git subtree pull --prefix=vendor/pptx-font-manager https://github.com/stoatworks-labs/pptx-font-manager.git main --squash"
   },
   "dependencies": {
-    "fflate": "^0.8.2"
+    "fflate": "^0.8.4"
   },
   "devDependencies": {
     "@types/office-js": "^1.0.618",
